@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mubashir Shakoor · Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #060810;
+  --bg2: #0c1020;
+  --surface: #111827;
+  --border: rgba(255,255,255,0.06);
+  --green: #00ff9d;
+  --cyan: #00e5ff;
+  --pink: #ff2d78;
+  --amber: #ffc947;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --card: #0f172a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--green);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+  opacity: 0.5;
+}
+
+/* Canvas */
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Nav */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(6,8,16,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--green);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.nav-links a:hover { color: var(--green); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--bg);
+  background: var(--green);
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 3px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: none;
+  transition: background 0.2s, transform 0.1s;
+}
+.nav-cta:hover { background: #00ffb3; transform: translateY(-1px); }
+
+/* Sections */
+section { position: relative; z-index: 1; }
+
+/* Hero */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 4rem;
+  padding-top: 80px;
+}
+
+.hero-inner {
+  max-width: 900px;
+}
+
+.hero-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--green);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: var(--green);
+}
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 1rem;
+  letter-spacing: -0.04em;
+}
+
+.hero-name .accent { color: var(--green); }
+
+.hero-typed {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--cyan);
+  margin-bottom: 1.5rem;
+  min-height: 2rem;
+}
+
+.hero-typed .cursor-blink {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--cyan);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  background: var(--green);
+  color: var(--bg);
+  border: none;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: #00ffb3; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,255,157,0.3); }
+
+.btn-outline {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid rgba(0,255,157,0.4);
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-outline:hover { border-color: var(--green); background: rgba(0,255,157,0.05); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.hero-scroll span {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--green), transparent);
+}
+
+@keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+/* Stats strip */
+.stats-strip {
+  padding: 3rem 4rem;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 0;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1rem 2rem;
+  position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: var(--border);
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--green);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* About */
+#about {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.section-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-photo-wrap {
+  position: relative;
+}
+
+.about-photo-frame {
+  position: relative;
+  width: fit-content;
+}
+
+.about-photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1px solid rgba(0,255,157,0.2);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.about-photo-frame::after {
+  content: '';
+  position: absolute;
+  bottom: -16px; right: -16px;
+  width: 60%; height: 60%;
+  border: 1px solid rgba(0,229,255,0.2);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.about-photo {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 4px;
+  display: block;
+  filter: grayscale(20%) contrast(1.05);
+  transition: filter 0.4s;
+}
+.about-photo:hover { filter: grayscale(0%) contrast(1.1); }
+
+.terminal-box {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--green);
+}
+
+.terminal-box .t-line { color: var(--muted); }
+.terminal-box .t-val { color: var(--green); }
+
+.about-content p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+
+.about-content p strong { color: var(--text); font-weight: 500; }
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 2rem;
+}
+
+.tech-item {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tech-item::before {
+  content: '▸';
+  color: var(--green);
+  font-size: 0.8rem;
+}
+
+/* Skills */
+#skills {
+  padding: 8rem 4rem;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-inner { max-width: 1200px; margin: 0 auto; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.8rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-color, var(--green));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.skill-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-4px); }
+.skill-card:hover::before { transform: scaleX(1); }
+
+.skill-card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.skill-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.skill-bars { display: flex; flex-direction: column; gap: 8px; }
+
+.skill-bar-item { }
+
+.skill-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+.skill-bar-track {
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--fill-color, var(--green));
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Projects */
+#projects {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: none;
+  transition: all 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: rgba(0,255,157,0.1);
+  border-color: rgba(0,255,157,0.4);
+  color: var(--green);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.8rem;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0,255,157,0.04), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover { border-color: rgba(0,255,157,0.2); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.project-card:hover::after { opacity: 1; }
+
+.project-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.project-icon {
+  font-size: 1.6rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+.project-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.project-link:hover { color: var(--green); }
+
+.project-link svg {
+  width: 18px; height: 18px;
+  fill: currentColor;
+}
+
+.project-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.6rem;
+  text-decoration: none;
+  display: block;
+  transition: color 0.2s;
+}
+.project-title:hover { color: var(--green); }
+
+.project-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lang-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.lang-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.project-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ptag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.project-stars {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Contact */
+#contact {
+  padding: 8rem 4rem;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.contact-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-inner .section-header { justify-content: center; }
+
+.contact-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+
+.contact-title .green { color: var(--green); }
+
+.contact-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.8rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+  cursor: none;
+}
+
+.contact-link:hover {
+  color: var(--green);
+  border-color: rgba(0,255,157,0.3);
+  background: rgba(0,255,157,0.05);
+  transform: translateY(-2px);
+}
+
+.contact-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Footer */
+footer {
+  padding: 2rem 4rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.footer-text span { color: var(--green); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tooltip */
+[data-tooltip] { position: relative; }
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid var(--border);
+  transition: opacity 0.2s;
+}
+[data-tooltip]:hover::after { opacity: 1; }
+
+/* Experience */
+#experience {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.exp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--green), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2.35rem;
+  top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 8px rgba(0,255,157,0.5);
+}
+
+.timeline-dot.pink { background: var(--pink); box-shadow: 0 0 8px rgba(255,45,120,0.5); }
+.timeline-dot.cyan { background: var(--cyan); box-shadow: 0 0 8px rgba(0,229,255,0.5); }
+.timeline-dot.amber { background: var(--amber); box-shadow: 0 0 8px rgba(255,201,71,0.5); }
+.timeline-dot.purple { background: #a855f7; box-shadow: 0 0 8px rgba(168,85,247,0.5); }
+
+.timeline-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.timeline-period.pink { color: var(--pink); }
+.timeline-period.cyan { color: var(--cyan); }
+.timeline-period.amber { color: var(--amber); }
+.timeline-period.purple { color: #a855f7; }
+
+.timeline-role {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.timeline-company {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+
+.timeline-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.timeline-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-top: 8px;
+  margin-right: 5px;
+}
+
+.badge-green { background: rgba(0,255,157,0.1); border: 1px solid rgba(0,255,157,0.25); color: var(--green); }
+.badge-pink { background: rgba(255,45,120,0.1); border: 1px solid rgba(255,45,120,0.25); color: var(--pink); }
+.badge-cyan { background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25); color: var(--cyan); }
+.badge-amber { background: rgba(255,201,71,0.1); border: 1px solid rgba(255,201,71,0.25); color: var(--amber); }
+.badge-purple { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.25); color: #a855f7; }
+
+/* Additional Skills cards */
+.addskills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.addskill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.addskill-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-accent, var(--green));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.addskill-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-3px); }
+.addskill-card:hover::before { transform: scaleX(1); }
+
+.addskill-icon { font-size: 1.4rem; margin-bottom: 8px; }
+
+.addskill-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.addskill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.addskill-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #experience { padding: 5rem 1.5rem; }
+  .exp-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .addskills-grid { grid-template-columns: 1fr; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  #hero { padding: 0 1.5rem; }
+  .hero-name { font-size: 3rem; }
+  .stats-strip { padding: 2rem 1.5rem; gap: 1rem; }
+  #about { padding: 5rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  #skills { padding: 5rem 1.5rem; }
+  #projects { padding: 5rem 1.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  #contact { padding: 5rem 1.5rem; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">MS<span>.</span>dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:mubashirshakoor893@gmail.com?subject=Hiring%20Inquiry%20-%20Mubashir%20Shakoor&body=Hi%20Mubashir%2C%0A%0AI%20would%20like%20to%20discuss%20a%20potential%20opportunity%20with%20you." class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem;padding-right:5rem;">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for freelance &amp; full-time</div>
+    <h1 class="hero-name">Mubashir<br/><span class="accent">Shakoor.</span></h1>
+    <div class="hero-typed"><span id="typed-text"></span><span class="cursor-blink"></span></div>
+    <p class="hero-desc">I architect robust web systems with ASP.NET MVC &amp; Core, craft intelligent database logic with SQL Server, and build everything from desktop apps to distributed systems — clean code, real solutions.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        View Projects
+      </a>
+      <a href="mailto:mubashirshakoor893@gmail.com?subject=Let's%20Work%20Together&body=Hi%20Mubashir%2C%0A%0A" class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get In Touch
+      </a>
+    </div>
+  </div>
+  <!-- Hero Photo -->
+  <div style="position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+    <div style="position:relative;width:320px;height:380px;">
+      <div style="position:absolute;inset:-8px;border:1px solid rgba(0,255,157,0.25);border-radius:12px;z-index:0;"></div>
+      <div style="position:absolute;bottom:-12px;right:-12px;width:55%;height:55%;border:1px solid rgba(0,229,255,0.18);border-radius:8px;z-index:0;"></div>
+      <img src="https://i.postimg.cc/50Y22KLw/Mubashir-Shakoor.png" alt="Mubashir Shakoor"
+        style="width:320px;height:380px;object-fit:cover;object-position:top center;border-radius:8px;display:block;position:relative;z-index:1;filter:contrast(1.05) grayscale(10%);" />
+      <div style="position:absolute;bottom:16px;left:-20px;z-index:2;background:#0f172a;border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:0.68rem;">
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" style="position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <span class="stat-num" data-count="7">0</span>
+    <span class="stat-label">Languages</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.1s">
+    <span class="stat-num" data-count="15">0</span>
+    <span class="stat-label">Projects Built</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.2s">
+    <span class="stat-num" data-count="4">0</span>
+    <span class="stat-label">Tech Domains</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.3s">
+    <span class="stat-num" data-count="20">0</span>
+    <span class="stat-label">Skills Mastered</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo-frame">
+        <img src="https://i.postimg.cc/50Y22KLw/Mubashir-Shakoor.png" alt="Mubashir Shakoor" class="about-photo" style="max-width:360px;"/>
+      </div>
+      <!-- Address card under photo -->
+      <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1rem;">📍</span>
+          <div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;">Location</div>
+            <div style="font-size:0.85rem;color:var(--text);font-weight:500;">Islamabad, Pakistan</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1rem;">📧</span>
+          <div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;">Email</div>
+            <a href="mailto:mubashirshakoor893@gmail.com" style="font-size:0.85rem;color:var(--green);text-decoration:none;font-weight:500;">mubashirshakoor893@gmail.com</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1rem;">🟢</span>
+          <div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;">Status</div>
+            <div style="font-size:0.85rem;color:#3fb950;font-weight:500;">Open to Work · Freelance &amp; Full-time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal" style="transition-delay:0.15s">
+      <p>Hey! I'm <strong>Mubashir Shakoor</strong>, a software developer from Rawalpindi, Pakistan. I specialise in building full-featured web systems using <strong>ASP.NET MVC &amp; Core</strong>, with a deep focus on backend logic, database architecture, and system design.</p>
+      <p>My strongest ground is <strong>C#, SQL Server, and .NET</strong> — I've built everything from clinic management systems and blood donor platforms to distributed socket-based games and custom language compilers. I thrive on solving complex, real-world problems through clean and maintainable code.</p>
+      <p>I'm equally comfortable with <strong>desktop apps (WinForms)</strong>, TCP socket programming, multithreading, OOP design, and working across multiple languages including C++, Java, Python, and JavaScript.</p>
+      <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:10px;">
+
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Web & Backend</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;">ASP.NET MVC</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;">ASP.NET Core</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;">Razor Views</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;">REST APIs</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;">HTML5 / CSS3</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;">Bootstrap</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Languages</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">C#</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">C++</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">Java</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">Python</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">JavaScript</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">PHP</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;">SQL</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Database</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;">SQL Server</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;">Stored Procs</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;">Triggers</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;">Joins / Cursors</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;">DB Design</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;">SSMS</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Systems & Tools</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">WinForms</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">TCP Sockets</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">Multithreading</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">Semaphore</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">OOP</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">Git / GitHub</span>
+            <span style="font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;">Visual Studio</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Platform links -->
+      <div style="margin-top:2rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:10px;">
+          <span style="display:inline-block;width:24px;height:1px;background:var(--green);"></span>Find me on
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://github.com/mubashirshakoor" target="_blank" style="display:inline-flex;align-items:center;gap:9px;padding:10px 20px;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:600;transition:all 0.2s;letter-spacing:0.04em;" onmouseenter="this.style.color='#fff';this.style.borderColor='rgba(0,255,157,0.5)';this.style.background='rgba(0,255,157,0.07)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.color='#c9d1d9';this.style.borderColor='#30363d';this.style.background='#161b22';this.style.transform='translateY(0)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ff9d"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span style="color:#00ff9d;">GitHub</span>
+          </a>
+          <a href="www.linkedin.com/in/mubashirshakoor" target="_blank" style="display:inline-flex;align-items:center;gap:9px;padding:10px 20px;background:#0d1f33;border:1px solid #1b3a5c;border-radius:6px;color:#c9d1d9;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:600;transition:all 0.2s;letter-spacing:0.04em;" onmouseenter="this.style.color='#fff';this.style.borderColor='rgba(10,102,194,0.7)';this.style.background='rgba(10,102,194,0.12)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.color='#c9d1d9';this.style.borderColor='#1b3a5c';this.style.background='#0d1f33';this.style.transform='translateY(0)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#58a6ff"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span style="color:#58a6ff;">LinkedIn</span>
+          </a>
+          <a href="https://www.fiverr.com/mubashir_112" target="_blank" style="display:inline-flex;align-items:center;gap:9px;padding:10px 20px;background:#0d2818;border:1px solid #1a4731;border-radius:6px;color:#c9d1d9;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:600;transition:all 0.2s;letter-spacing:0.04em;" onmouseenter="this.style.color='#fff';this.style.borderColor='rgba(29,191,115,0.6)';this.style.background='rgba(29,191,115,0.1)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.color='#c9d1d9';this.style.borderColor='#1a4731';this.style.background='#0d2818';this.style.transform='translateY(0)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1dbf73"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span style="color:#1dbf73;">Fiverr</span>
+          </a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="section-header reveal">
+      <span class="section-num">02 /</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal" style="--accent-color: #58a6ff; transition-delay:0s">
+        <div class="skill-card-icon">🌐</div>
+        <div class="skill-card-title">Web Development</div>
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#58a6ff;font-weight:500;">ASP.NET MVC / Core</span><span style="color:#58a6ff;opacity:0.8;">93%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="93" style="--fill-color:#58a6ff"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#f0883e;font-weight:500;">HTML5 / CSS3 / Bootstrap</span><span style="color:#f0883e;opacity:0.8;">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90" style="--fill-color:#58a6ff"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#58a6ff;font-weight:500;">Razor Views / Session</span><span style="color:#58a6ff;opacity:0.8;">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88" style="--fill-color:#58a6ff"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#f1e05a;font-weight:500;">JavaScript / PHP</span><span style="color:#f1e05a;opacity:0.8;">78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78" style="--fill-color:#58a6ff"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--accent-color: #3fb950; transition-delay:0.1s">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-title">Languages & Backend</div>
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#00ff9d;font-weight:500;">C# (Primary)</span><span style="color:#00ff9d;opacity:0.8;">95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95" style="--fill-color:#3fb950"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#ff2d78;font-weight:500;">C++</span><span style="color:#ff2d78;opacity:0.8;">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85" style="--fill-color:#3fb950"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#b07219;font-weight:500;">Java</span><span style="color:#b07219;opacity:0.8;">80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80" style="--fill-color:#3fb950"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#3572A5;font-weight:500;">Python</span><span style="color:#3572A5;opacity:0.8;">75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75" style="--fill-color:#3fb950"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--accent-color: #e3b341; transition-delay:0.2s">
+        <div class="skill-card-icon">🗄️</div>
+        <div class="skill-card-title">Database & SQL</div>
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#ffc947;font-weight:500;">SQL Server / SSMS</span><span style="color:#ffc947;opacity:0.8;">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92" style="--fill-color:#e3b341"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#ffc947;font-weight:500;">Stored Procs / Triggers</span><span style="color:#ffc947;opacity:0.8;">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88" style="--fill-color:#e3b341"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#ffc947;font-weight:500;">Database Design</span><span style="color:#ffc947;opacity:0.8;">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90" style="--fill-color:#e3b341"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#ffc947;font-weight:500;">Joins / Cursors / DBMS</span><span style="color:#ffc947;opacity:0.8;">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85" style="--fill-color:#e3b341"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal" style="--accent-color: #f778ba; transition-delay:0.3s">
+        <div class="skill-card-icon">🔧</div>
+        <div class="skill-card-title">Systems & Networking</div>
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#00e5ff;font-weight:500;">TCP Sockets / Client-Server</span><span style="color:#00e5ff;opacity:0.8;">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85" style="--fill-color:#f778ba"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#00e5ff;font-weight:500;">Multithreading / Sync</span><span style="color:#00e5ff;opacity:0.8;">82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82" style="--fill-color:#f778ba"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#00ff9d;font-weight:500;">WinForms Desktop Apps</span><span style="color:#00ff9d;opacity:0.8;">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88" style="--fill-color:#f778ba"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span style="color:#a855f7;font-weight:500;">OOP / Data Structures</span><span style="color:#a855f7;opacity:0.8;">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92" style="--fill-color:#f778ba"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">GitHub Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="filter-row reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="csharp">C#</button>
+    <button class="filter-btn" data-filter="cpp">C++</button>
+    <button class="filter-btn" data-filter="java">Java</button>
+    <button class="filter-btn" data-filter="python">Python</button>
+    <button class="filter-btn" data-filter="web">Web / MVC</button>
+  </div>
+
+  <div class="projects-grid" id="projects-grid">
+
+    <!-- EBook Store -->
+    <div class="project-card reveal" data-tags="csharp web" style="transition-delay:0s">
+      <div class="project-card-top">
+        <div class="project-icon">📚</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/ebook-store-mvc" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/MubashirShakoor/EBookShop.git" target="_blank" class="project-title">EBook Store — MVC System</a>
+      <p class="project-desc">Full-featured online bookstore built with ASP.NET MVC. Includes authentication, shopping cart, admin panel, CRUD operations, and SQL Server backend with stored procedures.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/ebook-store-mvc" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;display:flex;align-items:center;gap:5px;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/ebook-store-mvc/tree/main/Controllers" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;display:flex;align-items:center;gap:5px;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Controllers / Logic</a>
+          <a href="https://github.com/mubashirshakoor/ebook-store-mvc/tree/main/Models" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;display:flex;align-items:center;gap:5px;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Models &amp; DB Schema</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#178600"></div>C#</div>
+          <div class="project-tags">
+            <a href="https://github.com/mubashirshakoor/ebook-store-mvc" target="_blank" style="font-size:0.6rem;padding:2px 9px;border-radius:3px;background:#0d2136;border:0.5px solid #1b3a5c;color:#58a6ff;text-decoration:none;letter-spacing:0.05em;transition:all 0.2s;" onmouseenter="this.style.background='#1b3a5c'" onmouseleave="this.style.background='#0d2136'">ASP.NET MVC</a>
+            <a href="https://github.com/mubashirshakoor/ebook-store-mvc" target="_blank" style="font-size:0.6rem;padding:2px 9px;border-radius:3px;background:#2d1c00;border:0.5px solid #4d3108;color:#e3b341;text-decoration:none;letter-spacing:0.05em;transition:all 0.2s;" onmouseenter="this.style.background='#4d3108'" onmouseleave="this.style.background='#2d1c00'">SQL Server</a>
+            <a href="https://github.com/mubashirshakoor/ebook-store-mvc" target="_blank" style="font-size:0.6rem;padding:2px 9px;border-radius:3px;background:#0d2818;border:0.5px solid #1a4731;color:#3fb950;text-decoration:none;letter-spacing:0.05em;transition:all 0.2s;" onmouseenter="this.style.background='#1a4731'" onmouseleave="this.style.background='#0d2818'">Razor</a>
+            <a href="https://github.com/mubashirshakoor/ebook-store-mvc" target="_blank" style="font-size:0.6rem;padding:2px 9px;border-radius:3px;background:#2d0d1e;border:0.5px solid #4d1535;color:#f778ba;text-decoration:none;letter-spacing:0.05em;transition:all 0.2s;" onmouseenter="this.style.background='#4d1535'" onmouseleave="this.style.background='#2d0d1e'">Bootstrap</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal" data-tags="csharp web" style="transition-delay:0.05s">
+      <div class="project-card-top">
+        <div class="project-icon">🩸</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/blood-donor-system" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/MubashirShakoor/Blood-Donor-Managment-System.git" target="_blank" class="project-title">Blood Donor Management System</a>
+      <p class="project-desc">ASP.NET MVC system for managing blood donors, donation history, blood group search, and hospital requests. Includes role-based auth and SQL Server database design.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/blood-donor-system" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/blood-donor-system/blob/main/db_schema.sql" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Database Schema &amp; Procedures</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#178600"></div>C#</div>
+          <div class="project-tags"><span class="ptag" style="background:rgba(13,33,54,0.9);border-color:#1b3a5c;color:#58a6ff;">ASP.NET MVC</span><span class="ptag" style="background:rgba(45,28,0,0.9);border-color:#4d3108;color:#ffc947;">SQL Server</span><span class="ptag" style="background:rgba(13,33,54,0.9);border-color:#1b3a5c;color:#58a6ff;">Auth</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clinic MVC -->
+    <div class="project-card reveal" data-tags="csharp web" style="transition-delay:0.1s">
+      <div class="project-card-top">
+        <div class="project-icon">🏥</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/clinic-mvc-system" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/mubashirshakoor/clinic-mvc-system" target="_blank" class="project-title">Receptionist / Doctor / Admin System</a>
+      <p class="project-desc">Multi-role clinic management built in ASP.NET MVC. Receptionist books appointments, doctors manage prescriptions, admin controls the entire system — full CRUD &amp; session management.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/clinic-mvc-system" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/clinic-mvc-system/tree/main/Areas" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Multi-Role Areas</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#178600"></div>C#</div>
+          <div class="project-tags"><span class="ptag" style="background:rgba(13,33,54,0.9);border-color:#1b3a5c;color:#58a6ff;">ASP.NET MVC</span><span class="ptag" style="background:rgba(13,33,54,0.9);border-color:#1b3a5c;color:#58a6ff;">Roles</span><span class="ptag" style="background:rgba(45,28,0,0.9);border-color:#4d3108;color:#ffc947;">SQL Server</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Compiler -->
+    <div class="project-card reveal" data-tags="cpp" style="transition-delay:0.15s">
+      <div class="project-card-top">
+        <div class="project-icon">⚙️</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/custom-language-compiler" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/mubashirshakoor/custom-language-compiler" target="_blank" class="project-title">Custom Language Compiler</a>
+      <p class="project-desc">Built a working compiler/interpreter from scratch with lexer, parser, and evaluator. Supports custom syntax, variables, loops, conditionals, and expression evaluation using Regex-based token processing.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/custom-language-compiler" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/custom-language-compiler/blob/main/Lexer.cpp" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Lexer / Tokenizer</a>
+          <a href="https://github.com/mubashirshakoor/custom-language-compiler/blob/main/Parser.cpp" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Parser &amp; Evaluator</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#f34b7d"></div>C++</div>
+          <div class="project-tags"><span class="ptag" style="background:rgba(45,13,30,0.9);border-color:#4d1535;color:#ff2d78;">Compiler</span><span class="ptag" style="background:rgba(45,13,30,0.9);border-color:#4d1535;color:#ff2d78;">Regex</span><span class="ptag" style="background:rgba(45,13,30,0.9);border-color:#4d1535;color:#ff2d78;">Lexer</span><span class="ptag" style="background:rgba(45,13,30,0.9);border-color:#4d1535;color:#ff2d78;">Parser</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ludo Distributed -->
+    <div class="project-card reveal" data-tags="java csharp" style="transition-delay:0.2s">
+      <div class="project-card-top">
+        <div class="project-icon">🎲</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/ludo-distributed-game" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/mubashirshakoor/ludo-distributed-game" target="_blank" class="project-title">Ludo — Distributed Multiplayer Game</a>
+      <p class="project-desc">Multiplayer Ludo game over a distributed system using TCP sockets. Implements client-server architecture, multithreading, synchronization, and fault tolerance for simultaneous players.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/ludo-distributed-game" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/ludo-distributed-game/blob/main/Server.java" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Server / Socket Logic</a>
+          <a href="https://github.com/mubashirshakoor/ludo-distributed-game/blob/main/GameEngine.java" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Game Engine</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#b07219"></div>Java</div>
+          <div class="project-tags"><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">TCP Sockets</span><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">Threads</span><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">Distributed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Factory Automation -->
+    <div class="project-card reveal" data-tags="csharp" style="transition-delay:0.25s">
+      <div class="project-card-top">
+        <div class="project-icon">🏭</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/factory-automation" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/mubashirshakoor/factory-automation" target="_blank" class="project-title">Factory Automation System</a>
+      <p class="project-desc">Desktop WinForms application simulating a factory automation system with multi-threaded process management, semaphores, ManualResetEvent synchronization, and real-time status monitoring.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/factory-automation" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/factory-automation/blob/main/ThreadManager.cs" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Thread Manager</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#178600"></div>C#</div>
+          <div class="project-tags"><span class="ptag" style="background:rgba(13,40,24,0.9);border-color:#1a4731;color:#00ff9d;">WinForms</span><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">Threads</span><span class="ptag" style="background:rgba(13,40,24,0.9);border-color:#1a4731;color:#00ff9d;">Semaphore</span><span class="ptag" style="background:rgba(13,40,24,0.9);border-color:#1a4731;color:#00ff9d;">OS</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Socket Fruit -->
+    <div class="project-card reveal" data-tags="csharp cpp" style="transition-delay:0.3s">
+      <div class="project-card-top">
+        <div class="project-icon">🍎</div>
+        <div class="project-links">
+          <a href="https://github.com/mubashirshakoor/socket-fruit-system" target="_blank" class="project-link" data-tooltip="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="https://github.com/mubashirshakoor/socket-fruit-system" target="_blank" class="project-title">Socket-Based Fruit System</a>
+      <p class="project-desc">A networked client-server application using raw TCP sockets. Simulates a fruit ordering/distribution system with load balancing, multiple concurrent clients, and fault-tolerant server design.</p>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;margin-bottom:6px;">GITHUB LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="https://github.com/mubashirshakoor/socket-fruit-system" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ Main Repository</a>
+          <a href="https://github.com/mubashirshakoor/socket-fruit-system/blob/main/Server.cs" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#58a6ff;text-decoration:none;" onmouseenter="this.style.color='var(--green)'" onmouseleave="this.style.color='#58a6ff'">▸ TCP Server Logic</a>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="lang-badge"><div class="lang-dot" style="background:#178600"></div>C#</div>
+          <div class="project-tags"><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">TCP</span><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">Networking</span><span class="ptag" style="background:rgba(0,30,40,0.9);border-color:#004d66;color:#00e5ff;">Load Balance</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-layout">
+
+    <!-- Timeline column -->
+    <div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--green);margin-bottom:2rem;display:flex;align-items:center;gap:10px;">
+        <span style="display:inline-block;width:24px;height:1px;background:var(--green);"></span>Work History
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot purple"></div>
+          <div class="timeline-period purple">2022 – Present · ~2 Years</div>
+          <div class="timeline-role">Digital Marketer & Web Developer</div>
+          <div class="timeline-company">NIC – National Incubation Center, Islamabad</div>
+          <div class="timeline-desc">Interned and grew into a senior contributor at one of Pakistan's top startup incubators. Handled digital marketing campaigns, built and maintained web presence for incubated startups, and provided senior-level web development guidance. Gained deep exposure to the startup ecosystem, product growth, and tech mentorship.</div>
+          <div>
+            <span class="timeline-badge badge-purple">Internship → Senior</span>
+            <span class="timeline-badge badge-green">Web Dev</span>
+            <span class="timeline-badge badge-cyan">Digital Marketing</span>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" style="transition-delay:0.1s">
+          <div class="timeline-dot amber"></div>
+          <div class="timeline-period amber">2022 – 2024 · 2 Years</div>
+          <div class="timeline-role">Digital Marketer</div>
+          <div class="timeline-company">Soulter Glamps – Glamping & Hospitality Brand</div>
+          <div class="timeline-desc">Managed end-to-end digital marketing for a premium glamping brand over two years. Ran SEO-optimised content, social media growth, paid ad campaigns, and built brand awareness across Instagram, Facebook, and Google. Drove measurable growth in bookings and online reach.</div>
+          <div>
+            <span class="timeline-badge badge-amber">2 Years</span>
+            <span class="timeline-badge badge-green">SEO / Ads</span>
+            <span class="timeline-badge badge-pink">Social Media</span>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" style="transition-delay:0.2s">
+          <div class="timeline-dot pink"></div>
+          <div class="timeline-period pink">2021 · 2 Months</div>
+          <div class="timeline-role">Digital Marketer</div>
+          <div class="timeline-company">Real Estate Office – Islamabad</div>
+          <div class="timeline-desc">Executed digital marketing strategy for a real estate firm, focusing on property listings promotion, lead generation via Facebook & Google Ads, and client acquisition through targeted campaigns and engaging content.</div>
+          <div>
+            <span class="timeline-badge badge-pink">Real Estate</span>
+            <span class="timeline-badge badge-cyan">Lead Gen</span>
+            <span class="timeline-badge badge-amber">Paid Ads</span>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" style="transition-delay:0.3s">
+          <div class="timeline-dot cyan"></div>
+          <div class="timeline-period cyan">2020 · 6 Months</div>
+          <div class="timeline-role">Top Lead Generator</div>
+          <div class="timeline-company">Call Center – Islamabad</div>
+          <div class="timeline-desc">Worked as a high-performing outbound call agent and ranked as the top lead generator in the team within the first few months. Specialised in persuasive communication, objection handling, and closing qualified leads — developing strong sales and customer engagement skills.</div>
+          <div>
+            <span class="timeline-badge badge-cyan">Top Performer</span>
+            <span class="timeline-badge badge-green">Lead Gen</span>
+            <span class="timeline-badge badge-amber">Sales</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Additional Skills column -->
+    <div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:2rem;display:flex;align-items:center;gap:10px;">
+        <span style="display:inline-block;width:24px;height:1px;background:var(--cyan);"></span>Additional Skills
+      </div>
+
+      <div class="addskills-grid">
+
+        <div class="addskill-card reveal" style="--card-accent:var(--pink)">
+          <div class="addskill-icon">📣</div>
+          <div class="addskill-title">Social Media Management</div>
+          <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;font-weight:300;">Expert at growing and managing brand presence across major platforms. Content planning, scheduling, engagement, and analytics.</div>
+          <div class="addskill-tags">
+            <span class="addskill-tag" style="background:#3d0a1e;border-color:#7a1435;color:#ff2d78;">Instagram</span>
+            <span class="addskill-tag" style="background:#0d1f3d;border-color:#1a3a6e;color:#4f9eff;">Facebook</span>
+            <span class="addskill-tag" style="background:#0d2035;border-color:#1a4070;color:#0a66c2;">LinkedIn</span>
+            <span class="addskill-tag" style="background:#0d2535;border-color:#004466;color:#00e5ff;">TikTok</span>
+            <span class="addskill-tag" style="background:#3d0a0a;border-color:#6e1414;color:#ff4545;">YouTube</span>
+          </div>
+        </div>
+
+        <div class="addskill-card reveal" style="--card-accent:var(--amber);transition-delay:0.05s">
+          <div class="addskill-icon">📈</div>
+          <div class="addskill-title">Paid Advertising</div>
+          <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;font-weight:300;">Hands-on experience running performance-driven campaigns to generate leads and drive conversions for diverse industries.</div>
+          <div class="addskill-tags">
+            <span class="addskill-tag" style="background:#2d1c00;border-color:#4d3108;color:#ffc947;">Google Ads</span>
+            <span class="addskill-tag" style="background:#2d1c00;border-color:#4d3108;color:#ffc947;">Meta Ads</span>
+            <span class="addskill-tag" style="background:#2d1c00;border-color:#4d3108;color:#ffc947;">Retargeting</span>
+            <span class="addskill-tag" style="background:#2d1c00;border-color:#4d3108;color:#ffc947;">A/B Testing</span>
+          </div>
+        </div>
+
+        <div class="addskill-card reveal" style="--card-accent:var(--green);transition-delay:0.1s">
+          <div class="addskill-icon">🔍</div>
+          <div class="addskill-title">SEO & Content</div>
+          <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;font-weight:300;">On-page and off-page SEO, keyword research, content writing, and organic traffic growth across multiple niches.</div>
+          <div class="addskill-tags">
+            <span class="addskill-tag" style="background:#0d2818;border-color:#1a4731;color:#00ff9d;">On-Page SEO</span>
+            <span class="addskill-tag" style="background:#0d2818;border-color:#1a4731;color:#00ff9d;">Keyword Research</span>
+            <span class="addskill-tag" style="background:#0d2818;border-color:#1a4731;color:#00ff9d;">Copywriting</span>
+            <span class="addskill-tag" style="background:#0d2818;border-color:#1a4731;color:#00ff9d;">Analytics</span>
+          </div>
+        </div>
+
+        <div class="addskill-card reveal" style="--card-accent:var(--cyan);transition-delay:0.15s">
+          <div class="addskill-icon">🎯</div>
+          <div class="addskill-title">Sales & Lead Gen</div>
+          <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;font-weight:300;">Proven track record as a top lead generator. Skilled in cold outreach, objection handling, CRM use, and converting prospects to clients.</div>
+          <div class="addskill-tags">
+            <span class="addskill-tag" style="background:#002535;border-color:#004466;color:#00e5ff;">Cold Calling</span>
+            <span class="addskill-tag" style="background:#002535;border-color:#004466;color:#00e5ff;">CRM</span>
+            <span class="addskill-tag" style="background:#002535;border-color:#004466;color:#00e5ff;">Outreach</span>
+            <span class="addskill-tag" style="background:#002535;border-color:#004466;color:#00e5ff;">Closing</span>
+          </div>
+        </div>
+
+        <div class="addskill-card reveal" style="--card-accent:#a855f7;transition-delay:0.2s;grid-column:span 2">
+          <div class="addskill-icon">🌐</div>
+          <div class="addskill-title">Web Development & Design</div>
+          <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;font-weight:300;">Beyond backend development, experienced in building fully-functional websites for businesses, landing pages, and startup digital properties at NIC Islamabad.</div>
+          <div class="addskill-tags">
+            <span class="addskill-tag" style="background:#0d2136;border-color:#1b3a5c;color:#58a6ff;">HTML / CSS</span>
+            <span class="addskill-tag" style="background:#0d2136;border-color:#1b3a5c;color:#58a6ff;">WordPress</span>
+            <span class="addskill-tag" style="background:#0d2136;border-color:#1b3a5c;color:#58a6ff;">Landing Pages</span>
+            <span class="addskill-tag" style="background:#0d2136;border-color:#1b3a5c;color:#58a6ff;">ASP.NET</span>
+            <span class="addskill-tag" style="background:#0d2136;border-color:#1b3a5c;color:#58a6ff;">UI/UX Basics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header reveal" style="justify-content:center">
+      <span class="section-num">05 /</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <h2 class="contact-title reveal">Let's Build<br/><span class="green">Something.</span></h2>
+    <p class="contact-desc reveal">Open to full-time roles, freelance gigs on Fiverr, and interesting project collaborations. Drop me a message — I respond fast.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:mubashirshakoor893@gmail.com?subject=Contact%20via%20Portfolio&body=Hi%20Mubashir%2C%0A%0A" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        mubashirshakoor893@email.com
+      </a>
+      <a href="https://github.com/mubashirshakoor" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/mubashirshakoor" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+     <a href="https://www.fiverr.com/mubashir_112" target="_blank" rel="noopener noreferrer" class="contact-link">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22 10h-2.3c-.5 0-.9-.4-.9-.9V7c0-1.1-.9-2-2-2h-1c-.6 0-1-.4-1-1V2H3v20h18V10z"/>
+    </svg>
+    Fiverr
+</a>
+    </div>
+    <a href="mailto:mubashirshakoor893@gmail.com?subject=Hello%20Mubashir&body=Hi%20Mubashir%2C%0A%0A" class="btn-primary reveal" style="margin:0 auto;display:inline-flex">
+      Say Hello →
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">Designed & Built by <span>Mubashir Shakoor</span> · 2025</span>
+  <span class="footer-text" style="color:var(--green)">Open to Work</span>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx+'px';
+  ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a, button, .project-card, .filter-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='60px'; ring.style.height='60px'; ring.style.borderColor='var(--cyan)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='40px'; ring.style.height='40px'; ring.style.borderColor='var(--green)'; });
+});
+
+// Particle canvas
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.r = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.4 + 0.1;
+    this.color = Math.random() > 0.5 ? '0,255,157' : '0,229,255';
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+    ctx.fill();
+  }
+}
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// Connect nearby particles
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0,255,157,${0.06 * (1 - dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Typed text
+const phrases = ['ASP.NET MVC Developer.', 'C# & SQL Server Expert.', 'Backend Systems Builder.', 'Desktop App Developer.', 'Distributed Systems Engineer.'];
+let pIdx = 0, cIdx = 0, deleting = false;
+const el = document.getElementById('typed-text');
+function type() {
+  const phrase = phrases[pIdx];
+  if (!deleting) {
+    el.textContent = phrase.slice(0, ++cIdx);
+    if (cIdx === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = phrase.slice(0, --cIdx);
+    if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+  }
+  setTimeout(type, deleting ? 45 : 80);
+}
+type();
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => io.observe(r));
+
+// Skill bars on reveal
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      barObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-card').forEach(c => barObserver.observe(c));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        let cur = 0;
+        const step = () => {
+          cur++;
+          el.textContent = cur + (target >= 10 ? '+' : '+');
+          if (cur < target) setTimeout(step, 80);
+        };
+        step();
+      });
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+const strip = document.querySelector('.stats-strip');
+if (strip) counterObserver.observe(strip);
+
+// Project filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const tags = card.dataset.tags || '';
+      if (filter === 'all' || tags.includes(filter)) {
+        card.style.display = 'flex';
+        setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => { card.style.display = 'none'; }, 300);
+      }
+    });
+  });
+});
+
+// Project card glow on mousemove
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', ((e.clientX - rect.left) / rect.width * 100) + '%');
+    card.style.setProperty('--mouse-y', ((e.clientY - rect.top) / rect.height * 100) + '%');
+  });
+});
+
+// Timeline items reveal
+const tlObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); tlObserver.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.timeline-item').forEach(el => tlObserver.observe(el));
+
+// Active nav on scroll
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) cur = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+cur ? 'var(--green)' : '';
+  });
+});
+</script>
+</body>
+</html>
